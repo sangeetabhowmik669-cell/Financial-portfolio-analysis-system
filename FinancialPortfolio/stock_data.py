@@ -8,14 +8,17 @@ Never fabricates prices on network or API failure.
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
 from zoneinfo import ZoneInfo
 
 import pandas as pd
 import yfinance as yf
 
-IST = ZoneInfo("Asia/Kolkata")
+try:
+    IST = ZoneInfo("Asia/Kolkata")
+except Exception:
+    IST = timezone(timedelta(hours=5, minutes=30), name="IST")
 
 POPULAR_INDIAN_STOCKS: Dict[str, str] = {
     "Reliance Industries": "RELIANCE.NS",

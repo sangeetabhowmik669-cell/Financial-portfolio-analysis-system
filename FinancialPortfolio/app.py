@@ -8,11 +8,26 @@ Indian stock investment portfolio with real YFinance market data and CSV persist
 
 from __future__ import annotations
 
+import sys
 from datetime import date
+from pathlib import Path
 from typing import Dict
 
 import pandas as pd
 import streamlit as st
+
+_APP_DIR = str(Path(__file__).resolve().parent)
+if _APP_DIR not in sys.path:
+    sys.path.insert(0, _APP_DIR)
+
+if __name__ == "__main__" and not st.runtime.exists():
+    import subprocess
+
+    raise SystemExit(
+        subprocess.call(
+            [sys.executable, "-m", "streamlit", "run", str(Path(__file__).resolve())]
+        )
+    )
 
 from analysis import (
     compute_allocation_tables,

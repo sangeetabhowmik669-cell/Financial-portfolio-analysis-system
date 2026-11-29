@@ -4,7 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "sh -c 'exec python3 -m streamlit run FinancialPortfolio/app.py --server.port=3000 --server.address=0.0.0.0 --server.headless=true --server.enableCORS=false --server.enableXsrfProtection=false'",
+    "dev": "python3 FinancialPortfolio/boot.py",
+    "postinstall": "python3 FinancialPortfolio/boot.py --install-only",
+    "start": "python3 FinancialPortfolio/boot.py",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
